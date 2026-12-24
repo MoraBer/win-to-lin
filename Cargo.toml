@@ -16,3 +16,6 @@ thiserror = "2.0.24"
 dirs = "7.0.0" 
 toml = "1.2.3+spec-1.1.0"
 serde = { version = "1.0.230", features = ["derive"] }
+
+[dev.workspace.dependencies]
+tempdir = "0.3.7"
