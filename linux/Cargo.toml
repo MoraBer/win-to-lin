@@ -1,0 +1,14 @@
+[package]
+name = "linux"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "to-lin"
+path = "src/main.rs"
+
+[dependencies]
+core.workspace = true
+clap.workspace = true
+anyhow.workspace = true

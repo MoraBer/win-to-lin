@@ -1,0 +1,14 @@
+[package]
+name = "win"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "win-to"
+path = "src/main.rs"
+
+[dependencies]
+core.workspace = true
+clap.workspace = true
+anyhow.workspace = true

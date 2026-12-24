@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = ["core", "linux", "win"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+# license = "MIT"
+repository = "https://github.com/MoraBer/win-to-lin"
+
+[workspace.dependencies]
+core = { path = "core" }
+clap = { version = "4.6.10", features = ["derive"] }
+anyhow = "1.0.105"
+
