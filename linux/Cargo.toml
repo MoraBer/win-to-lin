@@ -9,6 +9,6 @@ name = "to-lin"
 path = "src/main.rs"
 
 [dependencies]
-core.workspace = true
+win-to-lin-core.workspace = true
 clap.workspace = true
 anyhow.workspace = true
