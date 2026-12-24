@@ -12,3 +12,4 @@ path = "src/main.rs"
 win-to-lin-core.workspace = true
 clap.workspace = true
 anyhow.workspace = true
+dirs.workspace = true

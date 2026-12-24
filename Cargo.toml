@@ -13,3 +13,4 @@ win-to-lin-core = { path = "core" }
 clap = { version = "4.6.10", features = ["derive"] }
 anyhow = "1.0.105"
 thiserror = "2.0.24"
+dirs = "7.0.0" 
