@@ -1,4 +1,5 @@
 use clap::{Parser, Subcommand};
+mod app;
 
 #[derive(Parser)]
 #[command(version, about)]
@@ -14,5 +15,5 @@ enum Action {
 }
 
 fn main() {
-    
+    app::app();
 }
