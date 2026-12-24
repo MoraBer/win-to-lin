@@ -13,3 +13,4 @@ win-to-lin-core.workspace = true
 clap.workspace = true
 anyhow.workspace = true
 dirs.workspace = true
+installed = "0.1.0"

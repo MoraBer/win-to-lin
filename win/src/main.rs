@@ -15,5 +15,6 @@ enum Action {
 }
 
 fn main() {
+    //let _cli = Cli::parse();
     app::app();
 }
