@@ -1,0 +1,12 @@
+[package]
+name = "win-to-lin-core"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+
+[lib]
+name = "win_to_lin_core"
+path = "src/lib.rs"
+
+[dependencies]
+thiserror.workspace = true
