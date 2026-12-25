@@ -14,5 +14,5 @@ dirs.workspace = true
 toml.workspace = true
 serde.workspace = true
 
-[dev.dependencies]
+[dev-dependencies]
 tempdir.workspace = true
