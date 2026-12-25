@@ -15,14 +15,13 @@ pub struct MachineInfo {
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct DefaultDirectories {
-    pub documents: PathBuf,
-    pub downloads: PathBuf,
-    pub pictures: PathBuf,
-    pub video: PathBuf,
-    pub audio: PathBuf,
-    pub desktop: PathBuf,
-    pub preference: PathBuf,
-    pub template: PathBuf,
+    pub documents: String,
+    pub downloads: String,
+    pub pictures: String,
+    pub video: String,
+    pub audio: String,
+    pub desktop: String,
+    pub template: String,
 }
 
 impl MachineInfo {
@@ -30,14 +29,13 @@ impl MachineInfo {
         MachineInfo {
             operative_system: OS.to_string(),
             directories: DefaultDirectories {
-                documents: dirs::document_dir().unwrap_or_default(),
-                downloads: dirs::download_dir().unwrap_or_default(),
-                pictures: dirs::picture_dir().unwrap_or_default(),
-                video: dirs::video_dir().unwrap_or_default(),
-                audio: dirs::audio_dir().unwrap_or_default(),
-                desktop: dirs::desktop_dir().unwrap_or_default(),
-                preference: dirs::preference_dir().unwrap_or_default(),
-                template: dirs::template_dir().unwrap_or_default(),
+                documents: obtain_last_string(dirs::document_dir()),
+                downloads: obtain_last_string(dirs::download_dir()),
+                pictures: obtain_last_string(dirs::picture_dir()),
+                video: obtain_last_string(dirs::video_dir()),
+                audio: obtain_last_string(dirs::audio_dir()),
+                desktop: obtain_last_string(dirs::desktop_dir()),
+                template: obtain_last_string(dirs::template_dir()),
             },
         }
     }
@@ -55,30 +53,57 @@ impl MachineInfo {
     }
 }
 
+impl Default for MachineInfo {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+fn obtain_last_string(pathbuf: Option<PathBuf>) -> String {
+    pathbuf
+        .unwrap_or_default()
+        .iter()
+        .next_back()
+        .unwrap_or_default()
+        .to_string_lossy()
+        .into_owned()
+}
+
 #[cfg(test)]
 mod machine_info_test {
+    use super::*;
     use std::env::temp_dir;
 
-    use super::*;
-
     #[test]
-    fn obtain_machine_info() {
+    fn obtain_machine_info_from_file() {
         let tmp = temp_dir();
         let contents = "
 operative_system = \"Windows\"
 
 [directories]
-documents = \"C:/Users/polete/Documents\"
-downloads = \"C:/Users/polete/Downloads\"
-pictures = \"C:/Users/polete/Pictures\"
-video = \"C:/Users/polete/Videos\"
-audio = \"C:/Users/polete/Music\"
-desktop = \"C:/Users/polete/Desktop\"
-preference = \"C:/Users/polete/AppData/Roaming\"
-template = \"C:/Users/polete/Documents/Templates\"
+documents = \"Documents\"
+downloads = \"Downloads\"
+pictures = \"Pictures\"
+video = \"Videos\"
+audio = \"Music\"
+desktop = \"Desktop\"
+template = \"Documents/Templates\"
             ";
-        fs::write(&tmp, contents).unwrap();
+        fs::write(tmp.join("sample.toml"), contents).unwrap();
 
-        MachineInfo::get_from(&tmp).unwrap();
+        MachineInfo::get_from(&tmp.join("sample.toml")).unwrap();
+    }
+
+    #[test]
+    fn write_machine_info_into_file() {
+        let tmp = temp_dir();
+        let sample = tmp.join("sample.toml");
+
+        let machine_info = MachineInfo::new();
+        machine_info.write_into(&sample).unwrap();
+        assert!(sample.exists());
+
+        let content = fs::read_to_string(sample).unwrap();
+        assert!(!content.is_empty());
     }
 }

@@ -14,8 +14,6 @@ clap = { version = "4.6.10", features = ["derive"] }
 anyhow = "1.0.105"
 thiserror = "2.0.24"
 dirs = "7.0.0" 
-toml = "1.2.3+spec-1.1.0"
+toml = "1.2.3"
 serde = { version = "1.0.230", features = ["derive"] }
-
-[dev.workspace.dependencies]
 tempdir = "0.3.7"
